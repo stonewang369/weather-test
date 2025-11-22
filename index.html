@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机天气展示</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ 随机天气展示</h1>
+            <p class="subtitle">探索世界各地的天气情况</p>
+        </header>
+
+        <main>
+            <div class="weather-card" id="weatherCard">
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>正在加载天气数据...</p>
+                </div>
+
+                <div class="weather-content" id="weatherContent" style="display: none;">
+                    <div class="location-info">
+                        <h2 id="locationName">-</h2>
+                        <p id="locationDetails">-</p>
+                    </div>
+
+                    <div class="current-weather">
+                        <div class="temperature">
+                            <span id="temperature">-</span>
+                            <span class="unit">°C</span>
+                        </div>
+                        <div class="weather-icon">
+                            <span id="weatherIcon">☀️</span>
+                        </div>
+                        <div class="weather-description">
+                            <p id="weatherDescription">-</p>
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="label">体感温度</span>
+                            <span class="value" id="apparentTemp">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">湿度</span>
+                            <span class="value" id="humidity">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">风速</span>
+                            <span class="value" id="windspeed">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">降水概率</span>
+                            <span class="value" id="precipitation">-</span>
+                        </div>
+                    </div>
+
+                    <div class="hourly-forecast" id="hourlyForecast">
+                        <h3>24小时预报</h3>
+                        <div class="hourly-list" id="hourlyList"></div>
+                    </div>
+                </div>
+
+                <div class="error-message" id="errorMessage" style="display: none;">
+                    <p>❌ 无法加载天气数据，请稍后重试</p>
+                </div>
+            </div>
+
+            <button class="refresh-btn" id="refreshBtn" onclick="loadRandomWeather()">
+                🔄 随机切换城市
+            </button>
+        </main>
+
+        <footer>
+            <p>数据来源: <a href="https://open-meteo.com/" target="_blank">Open-Meteo API</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
